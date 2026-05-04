@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Acción de reporte: Acta de Mantenimiento -->
+        <report
+            id="report_acta_mantenimiento"
+            model="gestion.mantenimiento_ti"
+            string="Acta de Mantenimiento"
+            report_type="qweb-pdf"
+            name="gestion_equipos_ti.report_acta_mantenimiento_template"
+            file="gestion_equipos_ti.report_acta_mantenimiento_template"
+            print_report_name="'Acta_Mantenimiento_%s' % (object.numero_acta_mantenimiento or object.equipo_id.numero_serie or '')"
+        />
+
+        <!-- Plantilla QWeb: Acta de Mantenimiento -->
+        <template id="report_acta_mantenimiento_template">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="web.external_layout">
+                        <div class="page" style="font-size:11px;">
+
+                            <!-- ENCABEZADO -->
+                            <h2 style="text-align:center; margin-bottom:0;
+                                       font-size:16px; font-weight:bold; color:#003366;">
+                                ACTA DE MANTENIMIENTO DE EQUIPO DE CÓMPUTO
+                            </h2>
+                            <h4 style="text-align:center; margin-top:2px;
+                                       font-size:12px; font-weight:bold; color:#003366;">
+                                MANTENIMIENTO PREVENTIVO / CORRECTIVO
+                            </h4>
+
+                            <table style="width:100%; margin-top:10px; font-size:11px;">
+                                <tr>
+                                    <td style="text-align:left;">
+                                        <strong>Fecha:</strong>
+                                        <span t-esc="o.fecha_finalizacion or o.fecha_solicitud or o.write_date"/>
+                                    </td>
+                                    <td style="text-align:right;">
+                                        <strong>Nro. Acta:</strong>
+                                        <span t-esc="o.numero_acta_mantenimiento or 'SIN_ACTA'"/>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- INFORMACIÓN EMPLEADO -->
+                            <h4 style="margin-top:12px; font-size:11px; font-weight:bold; color:#003366; text-align:left;">
+                                INFORMACIÓN EMPLEADO
+                            </h4>
+                            <table style="width:100%; border-collapse:collapse; border:0.5px solid #555; font-size:10px;">
+                                <tr>
+                                    <td style="border:0.5px solid #555; width:18%; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>EMPRESA</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; width:32%; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.equipo_id.empleado_id.company_id.name or 'Viacotur'"/>
+                                    </td>
+                                    <td style="border:0.5px solid #555; width:18%; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>CÉDULA</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; width:32%; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.equipo_id.empleado_id.identification_id or ''"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>ÁREA/DEPARTAMENTO</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.equipo_id.empleado_id.department_id.name or ''"/>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>NOMBRE</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.equipo_id.empleado_id.name or ''"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>CARGO</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.equipo_id.empleado_id.job_title or ''"/>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>AGENCIA</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.equipo_id.empleado_id.work_location_id.name or ''"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>CORREO</strong>
+                                    </td>
+                                    <td colspan="3" style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.equipo_id.empleado_id.work_email or ''"/>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- INFORMACIÓN EQUIPO -->
+                            <h4 style="margin-top:12px; font-size:11px; font-weight:bold; color:#003366; text-align:left;">
+                                INFORMACIÓN EQUIPO
+                            </h4>
+                            <table style="width:100%; border-collapse:collapse; border:0.5px solid #555; font-size:10px;">
+                                <tr>
+                                    <td style="border:0.5px solid #555; width:20%; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>ID EQUIPO - SERIAL</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; width:30%; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.equipo_id.numero_serie or ''"/>
+                                    </td>
+                                    <td style="border:0.5px solid #555; width:20%; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>TIPO DE EQUIPO</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; width:30%; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.equipo_id.tipo_equipo_id.name or ''"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>MODELO</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.equipo_id.modelo or ''"/>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>USUARIO SO</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.equipo_id.usuario_so or ''"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>MARCA</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.equipo_id.marca_id.name or ''"/>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>TIPO DISCO DURO</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.equipo_id.disco or ''"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>PROCESADOR</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.equipo_id.procesador or ''"/>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>DIR. MAC PPL</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.equipo_id.mac or ''"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>TAMAÑO DISCO DURO</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.equipo_id.tamano_disco_id.name if o.equipo_id.tamano_disco_id else ''"/>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>MEMORIA RAM</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.equipo_id.ram or ''"/>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- DETALLE DEL MANTENIMIENTO -->
+                            <h4 style="margin-top:12px; font-size:11px; font-weight:bold; color:#003366; text-align:left;">
+                                DETALLES DEL MANTENIMIENTO REALIZADO
+                            </h4>
+                            <table style="width:100%; border-collapse:collapse; border:0.5px solid #555; font-size:10px;">
+                                <tr>
+                                    <td style="border:0.5px solid #555; width:20%; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>DESCRIPCIÓN INICIAL</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; text-align:justify;">
+                                        <t t-if="o.descripcion">
+                                            <t t-esc="o.descripcion"/>
+                                        </t>
+                                        <t t-else="">
+                                            <em>Sin descripción registrada.</em>
+                                        </t>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="border:0.5px solid #555; width:20%; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>ACTIVIDADES REALIZADAS</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; text-align:justify;">
+                                        <t t-if="o.descripcion_mantenimiento">
+                                            <t t-esc="o.descripcion_mantenimiento"/>
+                                        </t>
+                                        <t t-else="">
+                                            <em>Sin actividades registradas.</em>
+                                        </t>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="border:0.5px solid #555; width:20%; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>RESULTADO</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; text-align:justify;">
+                                        <t t-if="o.resultado_mantenimiento">
+                                            <t t-esc="o.resultado_mantenimiento"/>
+                                        </t>
+                                        <t t-else="">
+                                            <em>Sin resultado registrado.</em>
+                                        </t>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="border:0.5px solid #555; width:20%; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>OBSERVACIONES</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; text-align:justify;">
+                                        <t t-if="o.observaciones_mantenimiento">
+                                            <t t-esc="o.observaciones_mantenimiento"/>
+                                        </t>
+                                        <t t-else="">
+                                            <em>Sin observaciones registradas.</em>
+                                        </t>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- FIRMAS -->
+                            <table style="width:100%; margin-top:30px; text-align:center; font-size:10px;">
+                                <tr>
+                                    <td>
+                                        _______________________________<br/>
+                                        <span t-esc="o.usuario_id.name or ''"/> <br/>
+                                        Mantenimiento realizado por
+                                    </td>
+                                    <td>
+                                        _______________________________<br/>
+                                        <span t-esc="o.equipo_id.empleado_id.name or ''"/> <br/>
+                                        Recibido a conformidad por
+                                    </td>
+                                </tr>
+                            </table>
+
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+    </data>
+</odoo>

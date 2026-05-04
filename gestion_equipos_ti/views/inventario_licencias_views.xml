@@ -1,0 +1,95 @@
+<odoo>
+    <data>
+
+        <!-- Acción Licencias -->
+        <record id="action_inventario_licencias" model="ir.actions.act_window">
+            <field name="name">Licencias</field>
+            <field name="res_model">inventario.licencias</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{}</field>
+        </record>
+
+        <!-- Menú Licencias bajo Gestión TI -->
+        <menuitem id="menu_inventario_licencias"
+                  name="Licencias"
+                  parent="menu_gestion_equipos_ti_root"
+                  action="action_inventario_licencias"
+                  sequence="5"/>
+
+        <!-- Vista tree para inventario.licencias -->
+        <record id="view_tree_inventario_licencias" model="ir.ui.view">
+            <field name="name">inventario.licencias.tree</field>
+            <field name="model">inventario.licencias</field>
+            <field name="arch" type="xml">
+                <tree string="Licencias de Equipos TI"
+                      decoration-success="estado == 'disponible'"
+                      decoration-warning="estado == 'asignado'"
+                      decoration-info="estado == 'devuelto'">
+                    <field name="name" readonly="1"/>
+                    <field name="tipo_licencia"/>
+                    <field name="codigo_activacion" optional="hide"/>
+                    <field name="empleado_id" optional="show"/>
+                    <field name="cantidad_stock"/>
+                    <field name="estado" widget="badge"/>
+                    <field name="activo"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Vista search para inventario.licencias -->
+        <record id="view_search_inventario_licencias" model="ir.ui.view">
+            <field name="name">inventario.licencias.search</field>
+            <field name="model">inventario.licencias</field>
+            <field name="arch" type="xml">
+                <search string="Buscar Licencias">
+                    <field name="name"/>
+                    <field name="tipo_licencia"/>
+                    <field name="empleado_id"/>
+                    <field name="estado"/>
+                    <filter string="Disponibles" name="filter_disponible" domain="[('estado', '=', 'disponible')]"/>
+                    <filter string="Asignadas" name="filter_asignado" domain="[('estado', '=', 'asignado')]"/>
+                    <filter string="Activas" name="filter_activo" domain="[('activo', '=', True)]"/>
+                </search>
+            </field>
+        </record>
+
+        <!-- Vista form para inventario.licencias -->
+        <record id="view_form_inventario_licencias" model="ir.ui.view">
+            <field name="name">inventario.licencias.form</field>
+            <field name="model">inventario.licencias</field>
+            <field name="arch" type="xml">
+                <form string="Licencia de Inventario">
+                    <header>
+                        <field name="estado" widget="statusbar"
+                               statusbar_visible="disponible,asignado,devuelto"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group string="Información general">
+                                <field name="name" readonly="1"/>
+                                <field name="tipo_licencia"/>
+                                <field name="codigo_activacion"/>
+                                <field name="cantidad_stock" readonly="1"/>
+                                <field name="estado" readonly="1"/>
+                                <field name="activo"/>
+                            </group>
+                            <group string="Asignación">
+                                <field name="empleado_id"/>
+                                <field name="fecha_asignacion" readonly="1"
+                                       attrs="{'invisible': [('estado', '=', 'disponible')]}"/>
+                                <field name="fecha_devolucion" readonly="1"
+                                       attrs="{'invisible': [('estado', '!=', 'devuelto')]}"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Observaciones">
+                                <field name="observacion" colspan="4"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+    </data>
+</odoo>

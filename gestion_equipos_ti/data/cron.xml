@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="cron_notificacion_mantenimiento_ti" model="ir.cron">
+            <field name="name">Notificación Mantenimiento TI - Próximos vencimientos</field>
+            <field name="model_id" ref="model_gestion_mantenimiento_ti"/>
+            <field name="state">code</field>
+            <field name="code">model._check_notificaciones_proximas()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="active">True</field>
+            <!-- Corre todos los días a las 7:00 AM -->
+            <field name="nextcall" eval="(DateTime.now()).replace(hour=7, minute=0, second=0)"/>
+        </record>
+    </data>
+</odoo>

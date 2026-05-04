@@ -1,0 +1,318 @@
+<odoo>
+    <data>
+
+        <!-- =========================================================
+             ACCIÓN Y MENÚ
+        ========================================================== -->
+        <record id="action_inventario_view" model="ir.actions.act_window">
+            <field name="name">Periféricos</field>
+            <field name="res_model">inventarios.inventario</field>
+            <field name="view_mode">tree,form,search</field>
+            <field name="context">{}</field>
+        </record>
+
+        <menuitem id="menu_inventario_inventarios"
+                  name="Periféricos"
+                  parent="menu_gestion_equipos_ti_root"
+                  action="action_inventario_view"
+                  sequence="4"/>
+
+        <!-- =========================================================
+             SEARCH
+        ========================================================== -->
+        <record id="view_inventarios_inventario_search" model="ir.ui.view">
+            <field name="name">inventarios.inventario.search</field>
+            <field name="model">inventarios.inventario</field>
+            <field name="arch" type="xml">
+                <search string="Buscar Periféricos">
+                    <field name="name"/>
+                    <field name="tipo_id"/>
+                    <field name="numero_serie"/>
+                    <field name="codigo_interno"/>
+                    <field name="empleado_id"/>
+                    <field name="equipo_id"/>
+                    <field name="imei_1"/>
+                    <field name="imei_2"/>
+                    <field name="numero_celular"/>
+                    <field name="operadora"/>
+
+                    <filter string="Disponibles"
+                            name="filter_disponible"
+                            domain="[('estado', '=', 'disponible')]"/>
+                    <filter string="Asignados"
+                            name="filter_asignado"
+                            domain="[('estado', '=', 'asignado')]"/>
+                    <filter string="Devueltos"
+                            name="filter_devuelto"
+                            domain="[('estado', '=', 'devuelto')]"/>
+                    <filter string="Desechados"
+                            name="filter_desechado"
+                            domain="[('estado', '=', 'desechado')]"/>
+                    <filter string="Tóner"
+                            name="filter_toner"
+                            domain="[('es_toner', '=', True)]"/>
+                    <filter string="Celulares"
+                            name="filter_celular"
+                            domain="[('es_celular', '=', True)]"/>
+                    <filter string="Activos"
+                            name="filter_activos"
+                            domain="[('activo', '=', True)]"/>
+
+                    <group expand="0" string="Agrupar por">
+                        <filter string="Tipo"
+                                name="group_by_tipo"
+                                context="{'group_by': 'tipo_id'}"/>
+                        <filter string="Estado"
+                                name="group_by_estado"
+                                context="{'group_by': 'estado'}"/>
+                        <filter string="Empleado"
+                                name="group_by_empleado"
+                                context="{'group_by': 'empleado_id'}"/>
+                        <filter string="Equipo"
+                                name="group_by_equipo"
+                                context="{'group_by': 'equipo_id'}"/>
+                        <filter string="Tóner"
+                                name="group_by_es_toner"
+                                context="{'group_by': 'es_toner'}"/>
+                        <filter string="Celular"
+                                name="group_by_es_celular"
+                                context="{'group_by': 'es_celular'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- =========================================================
+             TREE
+        ========================================================== -->
+        <record id="view_inventarios_inventario_tree" model="ir.ui.view">
+            <field name="name">inventarios.inventario.tree</field>
+            <field name="model">inventarios.inventario</field>
+            <field name="arch" type="xml">
+                <tree string="Periféricos"
+                      decoration-success="estado == 'disponible'"
+                      decoration-warning="estado == 'asignado'"
+                      decoration-info="estado == 'devuelto'"
+                      decoration-danger="estado == 'desechado'">
+                    <field name="name"/>
+                    <field name="tipo_id"/>
+                    <field name="es_toner" optional="show"/>
+                    <field name="es_celular" optional="hide"/>
+                    <field name="numero_serie" optional="show"/>
+                    <field name="imei_1" optional="show"/>
+                    <field name="numero_celular" optional="show"/>
+                    <field name="operadora" optional="hide"/>
+                    <field name="codigo_interno"/>
+                    <field name="empleado_id" optional="show"/>
+                    <field name="equipo_id" optional="show"/>
+
+                    <!-- Cantidad exclusiva para tóner -->
+                    <field name="cantidad"
+                           optional="show"
+                           attrs="{'column_invisible': [('es_toner', '=', False)]}"/>
+
+                    <!-- Cantidad para inventario general -->
+                    <field name="cantidad_inventario"
+                           optional="show"
+                           attrs="{'column_invisible': [('es_toner', '=', True)]}"/>
+
+                    <field name="estado" widget="badge"/>
+                    <field name="activo" optional="hide"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- =========================================================
+             FORM
+        ========================================================== -->
+        <record id="view_inventarios_inventario_form" model="ir.ui.view">
+            <field name="name">inventarios.inventario.form</field>
+            <field name="model">inventarios.inventario</field>
+            <field name="arch" type="xml">
+                <form string="Periférico">
+                    <header>
+                        <button name="action_abrir_wizard_entrada_toner"
+                                string="Registrar Entrada"
+                                type="object"
+                                class="btn-primary"
+                                attrs="{'invisible': [('es_toner', '=', False)]}"/>
+
+                        <button name="action_abrir_wizard_salida_toner"
+                                string="Registrar Salida"
+                                type="object"
+                                class="btn-secondary"
+                                attrs="{'invisible': [('es_toner', '=', False)]}"/>
+
+                        <button name="action_marcar_disponible"
+                                string="Marcar Disponible"
+                                type="object"
+                                class="btn-secondary"
+                                attrs="{'invisible': [('estado', '=', 'disponible')]}"/>
+
+                        <button name="action_marcar_devuelto"
+                                string="Marcar Devuelto"
+                                type="object"
+                                class="btn-secondary"
+                                attrs="{'invisible': ['|', ('estado', '!=', 'asignado'), ('es_toner', '=', True)]}"/>
+
+                        <field name="estado"
+                               widget="statusbar"
+                               statusbar_visible="disponible,asignado,devuelto,desechado"/>
+                    </header>
+
+                    <sheet>
+                        <group>
+                            <group string="Información general">
+                                <field name="name"/>
+                                <field name="tipo_id"/>
+                                <field name="modelo_equipo"/>
+                                <field name="es_toner"/>
+                                <field name="es_celular" readonly="1"/>
+                                <field name="numero_serie"
+                                       attrs="{'readonly': [('es_toner', '=', True)], 'invisible': [('es_toner', '=', True)]}"/>
+                                <field name="codigo_interno" readonly="1"/>
+                                <field name="activo"/>
+                            </group>
+
+                            <group string="Stock y control">
+                                <!-- Stock exclusivo tóner -->
+                                <field name="cantidad"
+                                       readonly="1"
+                                       attrs="{'invisible': [('es_toner', '=', False)]}"/>
+
+                                <!-- Cantidad para inventario general -->
+                                <field name="cantidad_inventario"
+                                       attrs="{
+                                           'invisible': [('es_toner', '=', True)],
+                                           'readonly': [('estado', '=', 'desechado')]
+                                       }"/>
+
+                                <field name="estado" readonly="1"/>
+
+                                <field name="total_toner_unidades"
+                                       readonly="1"
+                                       attrs="{'invisible': [('es_toner', '=', False)]}"/>
+                                <field name="total_toner_disponibles"
+                                       readonly="1"
+                                       attrs="{'invisible': [('es_toner', '=', False)]}"/>
+                                <field name="total_toner_desechados"
+                                       readonly="1"
+                                       attrs="{'invisible': [('es_toner', '=', False)]}"/>
+                            </group>
+                        </group>
+
+                        <group>
+                            <group string="Asignación">
+                                <field name="empleado_id"
+                                       attrs="{
+                                           'invisible': [('es_toner', '=', True)],
+                                           'readonly': [('estado', 'in', ['devuelto', 'desechado'])]
+                                       }"/>
+
+                                <field name="equipo_id"
+                                       attrs="{
+                                           'readonly': [('estado', 'in', ['devuelto', 'desechado'])]
+                                       }"/>
+
+                                <field name="fecha_asignacion"
+                                       readonly="1"
+                                       attrs="{'invisible': [('estado', '=', 'disponible')]}"/>
+
+                                <field name="fecha_devolucion"
+                                       readonly="1"
+                                       attrs="{'invisible': [('estado', '!=', 'devuelto')]}"/>
+                            </group>
+
+                            <group string="Estado del activo">
+                                <field name="fecha_desecho"
+                                       readonly="1"
+                                       attrs="{'invisible': [('estado', '!=', 'desechado')]}"/>
+
+                                <field name="numero_acta_destruccion"
+                                       readonly="1"
+                                       attrs="{'invisible': [('estado', '!=', 'desechado')]}"/>
+
+                                <field name="durabilidad"
+                                       readonly="1"
+                                       attrs="{'invisible': [('fecha_asignacion', '=', False)]}"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="Movimientos de Tóner"
+                                  attrs="{'invisible': [('es_toner', '=', False)]}">
+                                <field name="movimiento_toner_ids" readonly="1">
+                                    <tree create="0" edit="0" delete="0">
+                                        <field name="fecha"/>
+                                        <field name="tipo_movimiento" widget="badge"/>
+                                        <field name="referencia_toner"/>
+                                        <field name="fecha_entrada_toner"/>
+                                        <field name="fecha_salida_toner"/>
+                                        <field name="dias_uso_toner"/>
+                                        <field name="empleado_id"/>
+                                        <field name="equipo_id"/>
+                                        <field name="user_id"/>
+                                        <field name="observacion"/>
+                                    </tree>
+                                </field>
+                            </page>
+
+                            <page string="Unidades de Tóner"
+                                  attrs="{'invisible': [('es_toner', '=', False)]}">
+                                <field name="toner_unidad_ids" readonly="1">
+                                    <tree create="0" edit="0" delete="0">
+                                        <field name="referencia_toner"/>
+                                        <field name="fecha_entrada"/>
+                                        <field name="fecha_salida"/>
+                                        <field name="dias_uso"/>
+                                        <field name="estado" widget="badge"/>
+                                        <field name="empleado_id"/>
+                                        <field name="equipo_id"/>
+                                        <field name="observacion"/>
+                                    </tree>
+                                </field>
+                            </page>
+
+                            <page string="Datos del Celular"
+                                  attrs="{'invisible': [('es_celular', '=', False)]}">
+                                <group string="Identificación">
+                                    <field name="modelo_celular"/>
+                                    <field name="numero_serie"/>
+                                    <field name="imei_1"/>
+                                    <field name="imei_2"/>
+                                </group>
+                                <group string="Características técnicas">
+                                    <field name="almacenamiento_gb"/>
+                                    <field name="memoria_ram_gb"/>
+                                </group>
+                                <group string="Línea y operadora">
+                                    <field name="numero_celular"/>
+                                    <field name="operadora"/>
+                                </group>
+                                <group string="Accesorios">
+                                    <field name="cargador_incluido"/>
+                                    <field name="funda_incluida"/>
+                                    <field name="caja_incluida"/>
+                                </group>
+                                <group string="Observaciones del dispositivo">
+                                    <field name="observacion_dispositivo" nolabel="1"/>
+                                </group>
+                            </page>
+
+                            <page string="Observaciones">
+                                <field name="observacion" nolabel="1"/>
+                            </page>
+
+                            <page string="Seguimiento">
+                                <field name="message_follower_ids" widget="mail_followers"/>
+                                <field name="activity_ids" widget="mail_activity"/>
+                                <field name="message_ids" widget="mail_thread"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+    </data>
+</odoo>

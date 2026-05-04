@@ -1,0 +1,98 @@
+<odoo>
+    <!-- Acción de ventana principal -->
+    <record id="action_mantenimientos_ti" model="ir.actions.act_window">
+        <field name="name">Mantenimientos</field>
+        <field name="res_model">gestion.mantenimiento_ti</field>
+        <field name="view_mode">tree,form,activity</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea tu primer registro de mantenimiento T.I
+            </p>
+        </field>
+    </record>
+
+    <!-- Menú y submenú -->
+    <menuitem id="menu_gestion_equipos_ti_root"
+              name="Gestión TI"
+              sequence="10"/>
+    <menuitem id="menu_mantenimientos_ti"
+              name="Mantenimientos T.I"
+              parent="menu_gestion_equipos_ti_root"
+              action="action_mantenimientos_ti"
+              sequence="2"/>
+
+    <!-- Vista Formulario Mantenimientos T.I -->
+    <record id="view_form_mantenimiento_ti" model="ir.ui.view">
+        <field name="name">gestion.mantenimiento_ti.form</field>
+        <field name="model">gestion.mantenimiento_ti</field>
+        <field name="arch" type="xml">
+            <form string="Mantenimiento T.I">
+                <header>
+                    <field name="estado_mantenimiento_id" widget="statusbar"/>
+                    <button name="action_imprimir_acta_mantenimiento"
+                            string="Imprimir Acta"
+                            type="object"
+                            class="btn-primary"
+                            attrs="{'invisible': [('estado_mantenimiento_id', '=', False)]}"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Información general">
+                            <field name="name"/>
+                            <field name="tipo_mantenimiento"/>
+                            <field name="equipo_id"/>
+                            <field name="usuario_id"/>
+                            <field name="prioridad" widget="priority"/>
+                            <field name="numero_acta_mantenimiento" readonly="1"/>
+                        </group>
+                        <group string="Fechas">
+                            <field name="frecuencia"/>
+                            <field name="fecha_solicitud"/>
+                            <field name="fecha_ultimo_mantenimiento" readonly="1"/>
+                            <field name="fecha_prevista"/>
+                            <field name="fecha_finalizacion"/>
+                            <field name="dias_faltantes" readonly="1"/>
+                            <field name="duracion_dias" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Descripción">
+                            <field name="descripcion"/>
+                            <field name="notas"/>
+                        </page>
+                        <page string="Resultado">
+                            <field name="descripcion_mantenimiento"/>
+                            <field name="resultado_mantenimiento"/>
+                            <field name="observaciones_mantenimiento"/>
+                        </page>
+                    </notebook>
+                </sheet>
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" groups="base.group_user"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista Lista Mantenimientos T.I -->
+    <record id="view_tree_mantenimiento_ti" model="ir.ui.view">
+        <field name="name">gestion.mantenimiento_ti.tree</field>
+        <field name="model">gestion.mantenimiento_ti</field>
+        <field name="arch" type="xml">
+            <tree decoration-danger="prioridad == '3'"
+                  decoration-warning="prioridad == '2'">
+                <field name="name"/>
+                <field name="equipo_id"/>
+                <field name="estado_mantenimiento_id"/>
+                <field name="usuario_id"/>
+                <field name="fecha_solicitud"/>
+                <field name="fecha_prevista"/>
+                <field name="fecha_finalizacion"/>
+                <field name="prioridad" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+</odoo>

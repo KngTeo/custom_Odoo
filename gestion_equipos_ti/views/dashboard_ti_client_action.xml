@@ -1,0 +1,16 @@
+<odoo>
+    <data>
+
+        <record id="action_dashboard_ti_client" model="ir.actions.client">
+            <field name="name">Tablero</field>
+            <field name="tag">gestion_dashboard_ti_client_action</field>
+        </record>
+
+        <menuitem id="menu_gestion_dashboard_ti"
+                  name="Tablero"
+                  parent="menu_gestion_equipos_ti_root"
+                  action="action_dashboard_ti_client"
+                  sequence="0"/>
+
+    </data>
+</odoo>

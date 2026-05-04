@@ -1,0 +1,50 @@
+    <!-- FORMATO CONTROL (códigos internos) -->
+    <record id="action_formato_control" model="ir.actions.act_window">
+        <field name="name">Formato Control</field>
+        <field name="res_model">gestion.formato_control</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_configuracion_formato_control"
+              name="Formato Control"
+              parent="menu_configuracion_root"
+              action="action_formato_control"
+              sequence="70"/>
+
+    <record id="view_formato_control_tree" model="ir.ui.view">
+        <field name="name">gestion.formato_control.tree</field>
+        <field name="model">gestion.formato_control</field>
+        <field name="arch" type="xml">
+            <tree string="Formatos de Control">
+                <field name="name"/>
+                <field name="tipo_equipo_id"/>
+                <field name="tipo_inv_id"/>
+                <field name="prefijo"/>
+                <field name="digitos"/>
+                <field name="secuencia"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_formato_control_form" model="ir.ui.view">
+        <field name="name">gestion.formato_control.form</field>
+        <field name="model">gestion.formato_control</field>
+        <field name="arch" type="xml">
+            <form string="Formato de Control">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                    <group>
+                        <field name="tipo_equipo_id"/>
+                        <field name="tipo_inv_id"/>
+                    </group>
+                    <group>
+                        <field name="prefijo"/>
+                        <field name="digitos"/>
+                        <field name="secuencia"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>

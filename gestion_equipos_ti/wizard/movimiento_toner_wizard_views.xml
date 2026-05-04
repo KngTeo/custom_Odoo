@@ -1,0 +1,59 @@
+<odoo>
+    <data>
+
+        <record id="view_movimiento_toner_wizard_form" model="ir.ui.view">
+            <field name="name">inventarios.movimiento.toner.wizard.form</field>
+            <field name="model">inventarios.movimiento_toner_wizard</field>
+            <field name="arch" type="xml">
+                <form string="Movimiento de Tóner">
+                    <sheet>
+                        <group>
+                            <group string="Información del movimiento">
+                                <field name="inventario_id" readonly="1"/>
+                                <field name="tipo_movimiento" readonly="1"/>
+                                <field name="fecha"/>
+                                <field name="cantidad"
+                                       attrs="{'readonly': [('tipo_movimiento', '=', 'salida')]}"/>
+                                <field name="referencia_toner"
+                                       attrs="{'invisible': [('tipo_movimiento', '=', 'salida')],
+                                               'required': [('tipo_movimiento', '=', 'entrada')]}"/>
+                                <field name="toner_unidad_id"
+                                       attrs="{'invisible': [('tipo_movimiento', '=', 'entrada')],
+                                               'required': [('tipo_movimiento', '=', 'salida')]}"/>
+                            </group>
+
+                            <group string="Contexto">
+                                <field name="stock_actual" readonly="1"/>
+                                <field name="stock_resultante" readonly="1"/>
+                                <field name="fecha_entrada_unidad"
+                                       attrs="{'invisible': [('tipo_movimiento', '=', 'entrada')]}"/>
+                                <field name="dias_uso_estimado"
+                                       readonly="1"
+                                       attrs="{'invisible': [('tipo_movimiento', '=', 'entrada')]}"/>
+                                <field name="empleado_id"
+                                       attrs="{'invisible': [('tipo_movimiento', '=', 'entrada')]}"/>
+                                <field name="equipo_id"
+                                       attrs="{'invisible': [('tipo_movimiento', '=', 'entrada')]}"/>
+                            </group>
+                        </group>
+
+                        <group string="Observación">
+                            <field name="observacion" nolabel="1"/>
+                        </group>
+                    </sheet>
+
+                    <footer>
+                        <button name="action_confirmar_movimiento"
+                                string="Confirmar"
+                                type="object"
+                                class="btn-primary"/>
+                        <button string="Cancelar"
+                                special="cancel"
+                                class="btn-secondary"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+    </data>
+</odoo>

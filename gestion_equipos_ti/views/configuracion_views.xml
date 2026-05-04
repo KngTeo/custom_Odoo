@@ -1,0 +1,440 @@
+<odoo>
+    <!-- MENÚ PRINCIPAL DE CONFIGURACIÓN (submenú bajo Gestión TI) -->
+    <menuitem id="menu_configuracion_root"
+              name="Configuración"
+              parent="menu_gestion_equipos_ti_root"
+              sequence="99"/>
+
+    <!-- TIPOS DE EQUIPO -->
+    <record id="action_tipo_equipo" model="ir.actions.act_window">
+        <field name="name">Tipos de Equipo</field>
+        <field name="res_model">gestion.tipo_equipo</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <menuitem id="menu_configuracion_tiposequipo"
+              name="Tipos de Equipo"
+              parent="menu_configuracion_root"
+              action="action_tipo_equipo"
+              sequence="10"/>
+    <record id="view_tipo_equipo_tree" model="ir.ui.view">
+        <field name="name">gestion.tipo_equipo.tree</field>
+        <field name="model">gestion.tipo_equipo</field>
+        <field name="arch" type="xml">
+            <tree string="Tipos de Equipo">
+                <field name="name"/>
+                <field name="activo"/>
+                <field name="descripcion"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_tipo_equipo_form" model="ir.ui.view">
+        <field name="name">gestion.tipo_equipo.form</field>
+        <field name="model">gestion.tipo_equipo</field>
+        <field name="arch" type="xml">
+            <form string="Tipo de Equipo">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="activo"/>
+                    </group>
+                    <group>
+                        <field name="descripcion"/>
+                        <field name="frecuencia_mantenimiento"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- MARCAS DE EQUIPO -->
+    <record id="action_marca_equipo" model="ir.actions.act_window">
+        <field name="name">Marcas de Equipo</field>
+        <field name="res_model">gestion.marca_equipo</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_configuracion_marcasequipo"
+            name="Marcas de Equipo"
+            parent="menu_configuracion_root"
+            action="action_marca_equipo"
+            sequence="20"/>
+
+    <record id="view_marca_equipo_tree" model="ir.ui.view">
+        <field name="name">gestion.marca_equipo.tree</field>
+        <field name="model">gestion.marca_equipo</field>
+        <field name="arch" type="xml">
+            <tree string="Marcas de Equipo">
+                <field name="name" string="Marca de Equipo"/>
+                <field name="descripcion" string="Descripción Opcional"/>
+                <field name="activo" string="Activo"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_marca_equipo_form" model="ir.ui.view">
+        <field name="name">gestion.marca_equipo.form</field>
+        <field name="model">gestion.marca_equipo</field>
+        <field name="arch" type="xml">
+            <form string="Marca de Equipo">
+                <sheet>
+                    <group>
+                        <field name="name" string="Marca de Equipo"/>
+                    </group>
+                    <group>
+                        <field name="descripcion" string="Descripción Opcional"/>
+                    </group>
+                    <group>
+                        <field name="activo" string="Activo"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- TAMAÑOS DE DISCO -->
+    <record id="action_tamano_disco" model="ir.actions.act_window">
+        <field name="name">Tamaños de Disco</field>
+        <field name="res_model">gestion.tamano_disco</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+        <menuitem id="menu_configuracion_tamanosdisco"
+                name="Tamaños de Disco"
+                parent="menu_configuracion_root"
+                action="action_tamano_disco"
+                sequence="40"/>
+        <record id="view_tamano_disco_tree" model="ir.ui.view">
+        <field name="name">gestion.tamano_disco.tree</field>
+        <field name="model">gestion.tamano_disco</field>
+        <field name="arch" type="xml">
+            <tree string="Tamaños de Disco">
+                <field name="name" string="Tamaño de Disco"/>
+                <field name="descripcion" string="Descripción Opcional"/>
+                <field name="activo" string="Activo"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_tamano_disco_form" model="ir.ui.view">
+        <field name="name">gestion.tamano_disco.form</field>
+        <field name="model">gestion.tamano_disco</field>
+        <field name="arch" type="xml">
+            <form string="Tamaño de Disco">
+                <sheet>
+                    <group>
+                        <field name="name" string="Tamaño de Disco"/>
+                    </group>
+                    <group>
+                        <field name="descripcion" string="Descripción Opcional"/>
+                    </group>
+                    <group>
+                        <field name="activo" string="Activo"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ESTADOS DE EQUIPO -->
+    <record id="action_estado_equipo" model="ir.actions.act_window">
+        <field name="name">Estados de Equipo</field>
+        <field name="res_model">gestion.estado_equipo</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <menuitem id="menu_configuracion_estadosequipo"
+            name="Estados de Equipo"
+            parent="menu_configuracion_root"
+            action="action_estado_equipo"
+            sequence="10"/>
+    <record id="view_estado_equipo_tree" model="ir.ui.view">
+    <field name="name">gestion.estado_equipo.tree</field>
+    <field name="model">gestion.estado_equipo</field>
+    <field name="arch" type="xml">
+            <tree string="Estados de Equipo">
+                <field name="name" string="Estado de Equipo"/>
+                <field name="descripcion" string="Descripción Opcional"/>
+                <field name="activo" string="Activo"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_estado_equipo_form" model="ir.ui.view">
+        <field name="name">gestion.estado_equipo.form</field>
+        <field name="model">gestion.estado_equipo</field>
+        <field name="arch" type="xml">
+            <form string="Estado de Equipo">
+                <sheet>
+                    <group>
+                        <field name="name" string="Estado de Equipo"/>
+                    </group>
+                    <group>
+                        <field name="descripcion" string="Descripción Opcional"/>
+                    </group>
+                    <group>
+                        <field name="activo" string="Activo"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Estados de Mantenimiento -->
+    <record id="action_tipo_mantenimiento" model="ir.actions.act_window">
+        <field name="name">Estados de Mantenimiento</field>
+        <field name="res_model">gestion.estado_mantenimiento</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <menuitem id="menu_configuracion_tiposmantenimiento"
+              name="Estados de Mantenimiento"
+              parent="menu_configuracion_root"
+              action="action_tipo_mantenimiento"
+              sequence="20"/>
+    <record id="view_tipo_mantenimiento_tree" model="ir.ui.view">
+    <field name="name">gestion.estado_mantenimiento.tree</field>
+    <field name="model">gestion.estado_mantenimiento</field>
+    <field name="arch" type="xml">
+            <tree string="Estados de Mantenimiento">
+                <field name="name" string="Estado de Mantenimiento"/>
+                <field name="descripcion" string="Descripción Opcional"/>
+                <field name="activo" string="Activo"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_tipo_mantenimiento_form" model="ir.ui.view">
+        <field name="name">gestion.estado_mantenimiento.form</field>
+        <field name="model">gestion.estado_mantenimiento</field>
+        <field name="arch" type="xml">
+            <form string="Estado de Mantenimiento">
+                <sheet>
+                    <group>
+                        <field name="name" string="Estado de Mantenimiento"/>
+                    </group>
+                    <group>
+                        <field name="descripcion" string="Descripción Opcional"/>
+                    </group>
+                    <group>
+                        <field name="mensaje" string="Mensaje"/>
+                    </group>
+                    <group>
+                        <field name="activo" string="Activo"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ESTADOS DE PETICIÓN (Nuevo modelo gestion.estado_peticion) -->
+    <record id="action_estado_peticion" model="ir.actions.act_window">
+        <field name="name">Estados Peticiones</field>
+        <field name="res_model">gestion.estado_peticion</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <menuitem id="menu_configuracion_estadospeticion"
+              name="Estados Peticiones"
+              parent="menu_configuracion_root"
+              action="action_estado_peticion"
+              sequence="30"/>
+    <record id="view_estado_peticion_tree" model="ir.ui.view">
+    <field name="name">gestion.estado_peticion.tree</field>
+    <field name="model">gestion.estado_peticion</field>
+    <field name="arch" type="xml">
+            <tree string="Estados de Peticiones">
+                <field name="name" string="Estado de Petición"/>
+                <field name="descripcion" string="Descripción Opcional"/>
+                <field name="activo" string="Activo"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_estado_peticion_form" model="ir.ui.view">
+        <field name="name">gestion.estado_peticion.form</field>
+        <field name="model">gestion.estado_peticion</field>
+        <field name="arch" type="xml">
+            <form string="Estado de Petición">
+                <sheet>
+                    <group>
+                        <field name="name" string="Estado de Petición"/>
+                    </group>
+                    <group>
+                        <field name="descripcion" string="Descripción Opcional"/>
+                    </group>
+                    <group>
+                        <field name="mensaje" string="Mensaje"/>
+                    </group>
+                    <group>
+                        <field name="activo" string="Activo"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+        <!-- Acción para Inventario Equipos -->
+    <record id="action_inventario_equipos" model="ir.actions.act_window">
+        <field name="name">Tipo de Equipos/Perifericos</field>
+        <field name="res_model">gestion.inventario_equipos</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <menuitem id="menu_configuracion_inventario_equipos"
+            name="Tipo de Equipos/Perifericos"
+            parent="menu_configuracion_root"
+            action="action_inventario_equipos"
+            sequence="50"/>
+    <record id="view_inventario_equipos_tree" model="ir.ui.view">
+        <field name="name">gestion.inventario_equipos.tree</field>
+        <field name="model">gestion.inventario_equipos</field>
+        <field name="arch" type="xml">
+            <tree string="Tipo de Equipos/Perifericos">
+                <field name="name"/>
+                <field name="activo"/>
+                <field name="descripcion"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_inventario_equipos_form" model="ir.ui.view">
+        <field name="name">gestion.inventario_equipos.form</field>
+        <field name="model">gestion.inventario_equipos</field>
+        <field name="arch" type="xml">
+            <form string="Tipo de Equipos/Perifericos">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                    <group>
+                        <field name="descripcion"/>
+                        <field name="activo"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Acción para Tipo Licencia -->
+    <record id="action_tipo_licencia" model="ir.actions.act_window">
+        <field name="name">Tipos de Licencias</field>
+        <field name="res_model">gestion.tipo_licencia</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_configuracion_tipo_licencia"
+            name="Tipos de Licencias"
+            parent="menu_configuracion_root"
+            action="action_tipo_licencia"
+            sequence="60"/>
+
+    <record id="view_tipo_licencia_tree" model="ir.ui.view">
+        <field name="name">gestion.tipo_licencia.tree</field>
+        <field name="model">gestion.tipo_licencia</field>
+        <field name="arch" type="xml">
+            <tree string="Tipos de Licencias">
+                <field name="name"/>
+                <field name="activo"/>
+                <field name="descripcion"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_tipo_licencia_form" model="ir.ui.view">
+        <field name="name">gestion.tipo_licencia.form</field>
+        <field name="model">gestion.tipo_licencia</field>
+        <field name="arch" type="xml">
+            <form string="Tipo de Licencia">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                    <group>
+                        <field name="descripcion"/>
+                        <field name="activo"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+     <!-- Acción -->
+        <record id="action_formato_control" model="ir.actions.act_window">
+            <field name="name">Formatos de Control</field>
+            <field name="res_model">gestion.formato_control</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <!-- Menú -->
+        <menuitem id="menu_configuracion_formato_control"
+                  name="Formatos de Control"
+                  parent="menu_configuracion_root"
+                  action="action_formato_control"
+                  sequence="70"/>
+
+        <!-- Tree -->
+        <record id="view_formato_control_tree" model="ir.ui.view">
+            <field name="name">gestion.formato_control.tree</field>
+            <field name="model">gestion.formato_control</field>
+            <field name="arch" type="xml">
+                <tree string="Formatos de Control"
+                      decoration-muted="activo == False">
+                    <field name="name"/>
+                    <field name="uso"/>
+                    <field name="tipo_equipo_id"/>
+                    <field name="tipo_inv_id"/>
+                    <field name="acta_entrega_ref"/>
+                    <field name="acta_mantenimiento_ref"/>
+                    <field name="acta_destruccion_ref"/>
+                    <field name="prefijo"/>
+                    <field name="digitos"/>
+                    <field name="secuencia"/>
+                    <field name="activo"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Form -->
+        <record id="view_formato_control_form" model="ir.ui.view">
+            <field name="name">gestion.formato_control.form</field>
+            <field name="model">gestion.formato_control</field>
+            <field name="arch" type="xml">
+                <form string="Formato de Control">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="uso"/>
+                        </group>
+
+                        <group string="Configuración según uso">
+                            <group attrs="{'invisible': [('uso', 'not in', ['equipo'])]}">
+                                <field name="tipo_equipo_id"
+                                       attrs="{'required': [('uso', '=', 'equipo')]}"/>
+                            </group>
+                            <group attrs="{'invisible': [('uso', 'not in', ['inventario'])]}">
+                                <field name="tipo_inv_id"
+                                       attrs="{'required': [('uso', '=', 'inventario')]}"/>
+                            </group>
+
+                            <group attrs="{'invisible': [('uso', '!=', 'acta_entrega')]}">
+                                <field name="acta_entrega_ref"
+                                       placeholder="Ej: GENERAL, HW, SW..."/>
+                            </group>
+                            <group attrs="{'invisible': [('uso', '!=', 'acta_mantenimiento')]}">
+                                <field name="acta_mantenimiento_ref"
+                                       placeholder="Ej: GENERAL, PREVENTIVO, CORRECTIVO..."/>
+                            </group>
+                            <group attrs="{'invisible': [('uso', '!=', 'acta_destruccion')]}">
+                                <field name="acta_destruccion_ref"
+                                       placeholder="Ej: HW, BODEGA, RECICLAJE..."/>
+                            </group>
+                        </group>
+
+                        <group string="Formato del código">
+                            <field name="prefijo"/>
+                            <field name="digitos"/>
+                            <field name="secuencia"
+                                   help="Secuencia actual. Se incrementa automáticamente al generar códigos."/>
+                            <field name="activo"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+</odoo>

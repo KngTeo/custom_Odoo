@@ -1,0 +1,215 @@
+<odoo>
+    <data>
+
+        <!-- MENÚ PRINCIPAL Gestión TI -->
+        <menuitem id="menu_gestion_equipos_ti_root"
+                  name="Gestión TI"
+                  sequence="10"/>
+
+        <!-- Acción Equipos -->
+        <record id="action_equipos_ti" model="ir.actions.act_window">
+            <field name="name">Equipos de TI</field>
+            <field name="res_model">gestion.equipo</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem id="menu_equipos_ti"
+                  name="Gestión Equipos"
+                  parent="menu_gestion_equipos_ti_root"
+                  action="action_equipos_ti"
+                  sequence="1"/>
+
+        <!-- VISTA LISTA (TREE) EQUIPOS -->
+        <record id="view_equipos_tree" model="ir.ui.view">
+            <field name="name">gestion.equipo.tree</field>
+            <field name="model">gestion.equipo</field>
+            <field name="arch" type="xml">
+                <tree string="Equipos de TI">
+                    <field name="codigo_interno"/>
+                    <field name="numero_serie"/>
+                    <field name="tipo_equipo_id"/>
+                    <field name="modelo"/>
+                    <field name="marca_id"/>
+                    <field name="estado_id"/>
+                    <field name="empleado_id" readonly="1"/>
+                    <field name="numero_acta_entrega" readonly="1"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- VISTA FORMULARIO DOS COLUMNAS Y NOTEBOOK -->
+        <record id="view_equipos_form" model="ir.ui.view">
+            <field name="name">gestion.equipo.form</field>
+            <field name="model">gestion.equipo</field>
+            <field name="arch" type="xml">
+                <form string="Equipo de TI">
+                    <header>
+                        <button name="action_imprimir_acta"
+                                string="Imprimir Acta"
+                                type="object"
+                                class="btn-primary oe_highlight"
+                                attrs="{'invisible': [('asignacion_ids', '=', [])]}"/>
+
+                        <button name="action_cargar_desde_csv"
+                                string="Leer CSV Hardware"
+                                type="object"
+                                class="btn-secondary"
+                                attrs="{'invisible': [('hardware_csv', '=', False)]}"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="codigo_interno" readonly="1"/>
+                                <field name="numero_acta_entrega" readonly="1"/>
+                                <field name="numero_serie"/>
+                                <field name="tipo_equipo_id"/>
+                                <field name="frecuencia_mantenimiento" readonly="1"/>
+                                <field name="modelo"/>
+                                <field name="marca_id"/>
+                                <field name="procesador"/>
+                                <field name="ram"/>
+                                <field name="equipo_antiguedad"
+                                       string="¿Equipo nuevo?"
+                                       widget="boolean_toggle"/>
+                            </group>
+                            <group>
+                                <field name="disco"/>
+                                <field name="tamano_disco_id"/>
+                                <field name="mac"/>
+                                <field name="estado_id"/>
+                                <field name="empleado_id" readonly="1"/>
+                                <field name="observaciones"/>
+                                <field name="fecha_ultimo_mantenimiento"
+                                       attrs="{'invisible': [('equipo_antiguedad', '=', True)]}"/>
+                                <field name="usuario_so"/>
+                                <field name="contrasena_so" password="1"/>
+                            </group>
+                            <group>
+                                <field name="hardware_csv" filename="hardware_filename"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="Asignaciones">
+                                <field name="asignacion_ids" mode="tree,form"/>
+                            </page>
+
+                            <page string="Asignaciones Periféricos">
+                                <field name="asignacion_periferico_ids">
+                                    <tree editable="bottom">
+                                        <field name="inventario_id"/>
+                                        <field name="empleado_id"/>
+                                        <field name="fecha_asignacion"/>
+                                        <field name="estado"/>
+                                    </tree>
+                                </field>
+                            </page>
+
+                            <page string="Licencias">
+                                <field name="licencia_ids"
+                                       context="{'default_equipo_id': active_id, 'default_empleado_id': empleado_id}">
+                                    <tree editable="bottom">
+                                        <field name="inventario_id"/>
+                                        <field name="tipo_licencia_id"/>
+                                        <field name="empleado_id"/>
+                                        <field name="fecha_asignacion"/>
+                                        <field name="estado"/>
+                                    </tree>
+                                    <form>
+                                        <sheet>
+                                            <group>
+                                                <field name="equipo_id" invisible="1"/>
+                                                <field name="inventario_id"/>
+                                                <field name="empleado_id"/>
+                                                <field name="tipo_licencia_id"/>
+                                                <field name="codigo_activacion"/>
+                                                <field name="cantidad"/>
+                                            </group>
+                                            <group>
+                                                <field name="estado"/>
+                                                <field name="fecha_asignacion"/>
+                                                <field name="activo"/>
+                                            </group>
+                                            <group>
+                                                <field name="observacion"/>
+                                            </group>
+                                        </sheet>
+                                    </form>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- VISTAS HIJO: ASIGNACIÓN -->
+        <record id="view_asignacion_tree" model="ir.ui.view">
+            <field name="name">gestion.asignacion.tree</field>
+            <field name="model">gestion.asignacion</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="equipo_id"/>
+                    <field name="empleado_id"/>
+                    <field name="fecha_asignacion"/>
+                    <field name="estado"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_asignacion_form" model="ir.ui.view">
+            <field name="name">gestion.asignacion.form</field>
+            <field name="model">gestion.asignacion</field>
+            <field name="arch" type="xml">
+                <form string="Asignación de Equipo">
+                    <sheet>
+                        <group>
+                            <field name="equipo_id"/>
+                            <field name="empleado_id"/>
+                            <field name="estado"/>
+                        </group>
+                        <group>
+                            <field name="fecha_asignacion"/>
+                            <field name="fecha_devolucion"
+                                   attrs="{'invisible': [('estado', '!=', 'devuelto')]}"/>
+                        </group>
+                        <group>
+                            <field name="observaciones"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- VISTAS HIJO: PERIFÉRICOS ASIGNADOS -->
+        <record id="view_periferico_asignado_tree" model="ir.ui.view">
+            <field name="name">periferico.asignado.tree</field>
+            <field name="model">inventarios.inventario</field>
+            <field name="arch" type="xml">
+                <tree editable="bottom">
+                    <field name="name"/>
+                    <field name="tipo_id"/>
+                    <field name="numero_serie"/>
+                    <field name="estado"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_periferico_asignado_form" model="ir.ui.view">
+            <field name="name">periferico.asignado.form</field>
+            <field name="model">inventarios.inventario</field>
+            <field name="arch" type="xml">
+                <form string="Asignación de Periférico">
+                    <sheet>
+                        <group>
+                            <field name="name" readonly="1"/>
+                            <field name="tipo_id" readonly="1"/>
+                            <field name="numero_serie" readonly="1"/>
+                            <field name="estado" readonly="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

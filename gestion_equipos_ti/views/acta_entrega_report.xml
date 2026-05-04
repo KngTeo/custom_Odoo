@@ -1,0 +1,426 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Acción de reporte: Acta de Entrega Equipos -->
+        <report
+            id="report_acta_entrega"
+            model="gestion.equipo"
+            string="Acta de Entrega Equipos"
+            report_type="qweb-pdf"
+            name="gestion_equipos_ti.report_acta_entrega_document"
+            file="gestion_equipos_ti.report_acta_entrega_document"
+            print_report_name="'Acta_Entrega_%s' % (object.numero_acta_entrega or object.numero_serie or '')"
+        />
+
+        <!-- Plantilla QWeb: Acta de Entrega -->
+        <template id="report_acta_entrega_document">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="web.external_layout">
+                        <div class="page" style="font-size:11px;">
+
+                            <!-- ENCABEZADO -->
+                            <h2 style="text-align:center; margin-bottom:0;
+                                       font-size:16px; font-weight:bold; color:#003366;">
+                                ACTA DE ENTREGA EQUIPOS DE CÓMPUTO (PC, Escáner, Impresora,
+                                Fotocopiadora, Lectores Etc.)
+                            </h2>
+                            
+                            <table style="width:100%; margin-top:10px; font-size:11px;">
+                                <tr>
+                                    <td style="text-align:left;">
+                                        <strong>Fecha:</strong>
+                                        <span t-esc="(o.asignacion_ids.filtered(lambda a: a.estado == 'asignado')[:1].fecha_asignacion) or o.write_date"/>
+                                    </td>
+                                    <td style="text-align:right;">
+                                        <strong>Nro. Acta:</strong>
+                                        <span t-esc="o.numero_acta_entrega or 'SIN_ACTA'"/>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- INFORMACIÓN EMPLEADO -->
+                            <h4 style="margin-top:12px; font-size:11px; font-weight:bold; color:#003366; text-align:left;">
+                                INFORMACIÓN EMPLEADO
+                            </h4>
+                            <table style="width:100%; border-collapse:collapse; border:0.5px solid #555; font-size:10px;">
+                                <tr>
+                                    <td style="border:0.5px solid #555; width:18%; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>EMPRESA</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; width:32%; padding:2px 4px; text-align:center;">
+                                        <span>Viacotur</span>
+                                    </td>
+                                    <td style="border:0.5px solid #555; width:18%; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>CÉDULA</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; width:32%; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.empleado_id.identification_id or ''"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>ÁREA/DEPARTAMENTO</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.empleado_id.department_id.name or ''"/>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>NOMBRE</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.empleado_id.name or ''"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>CARGO</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.empleado_id.job_title or ''"/>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>AGENCIA</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.empleado_id.work_location_id.name or ''"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>CORREO</strong>
+                                    </td>
+                                    <td colspan="3" style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.empleado_id.work_email or ''"/>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- INFORMACIÓN EQUIPO PRINCIPAL -->
+                            <h4 style="margin-top:12px; font-size:11px; font-weight:bold; color:#003366; text-align:left;">
+                                INFORMACIÓN EQUIPO
+                            </h4>
+                            <table style="width:100%; border-collapse:collapse; border:0.5px solid #555; font-size:10px;">
+                                <tr>
+                                    <td style="border:0.5px solid #555; width:20%; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>ID EQUIPO - SERIAL</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; width:30%; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.numero_serie or ''"/>
+                                    </td>
+                                    <td style="border:0.5px solid #555; width:20%; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>TIPO DE EQUIPO</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; width:30%; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.tipo_equipo_id.name or ''"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>MODELO</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.modelo or ''"/>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>USUARIO SO</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.usuario_so or ''"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>MARCA</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.marca_id.name or ''"/>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>TIPO DISCO DURO</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.disco or ''"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>PROCESADOR</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.procesador or ''"/>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>DIR. MAC PPL</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.mac or ''"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>TAMAÑO DISCO DURO</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.tamano_disco_id.name if o.tamano_disco_id else ''"/>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>MEMORIA RAM</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.ram or ''"/>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- PERIFÉRICOS ASIGNADOS -->
+                            <h4 style="margin-top:12px; font-size:11px; font-weight:bold; color:#003366; text-align:left;">
+                                PERIFÉRICOS ASIGNADOS
+                            </h4>
+                            <table style="width:100%; border-collapse:collapse; border:0.5px solid #555; font-size:10px;">
+                                <thead>
+                                    <tr style="background-color:#e6f0ff; text-align:center;">
+                                        <th style="border:0.5px solid #555; padding:2px 4px;">ID EQUIPO</th>
+                                        <th style="border:0.5px solid #555; padding:2px 4px;">TIPO DE EQUIPO</th>
+                                        <th style="border:0.5px solid #555; padding:2px 4px;">SERIAL / IMEI</th>
+                                        <th style="border:0.5px solid #555; padding:2px 4px;">ESTADO</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="o.asignacion_periferico_ids" t-as="ap"
+                                        t-if="ap.estado == 'asignado'">
+                                        <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                            <span t-esc="ap.inventario_id.name or ''"/>
+                                        </td>
+                                        <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                            <span t-esc="ap.inventario_id.tipo_id.name or ''"/>
+                                        </td>
+                                        <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                            <span t-esc="ap.inventario_id.numero_serie or ap.inventario_id.imei_1 or ''"/>
+                                        </td>
+                                        <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                            <span t-esc="ap.inventario_id.estado or ''"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <!-- DETALLE DE CELULARES ASIGNADOS -->
+                            <t t-set="celulares_asignados"
+                            t-value="o.asignacion_periferico_ids.filtered(
+                                lambda ap: ap.estado == 'asignado'
+                                and ap.inventario_id
+                                and ap.inventario_id.tipo_id
+                                and ap.inventario_id.tipo_id.name
+                                and ap.inventario_id.tipo_id.name.strip().lower() == 'celular'
+                            )"/>
+
+                            <t t-if="celulares_asignados">
+                                <h4 style="margin-top:12px; font-size:11px; font-weight:bold; color:#003366; text-align:left;">
+                                    DETALLE DE CELULARES ASIGNADOS
+                                </h4>
+
+                                <t t-foreach="celulares_asignados" t-as="ap">
+                                    <table style="width:100%; border-collapse:collapse; border:0.5px solid #555; font-size:10px; margin-bottom:10px;">
+                                        <tr>
+                                            <td style="border:0.5px solid #555; width:20%; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                                <strong>NOMBRE DEL EQUIPO</strong>
+                                            </td>
+                                            <td style="border:0.5px solid #555; width:30%; padding:2px 4px; text-align:center;">
+                                                <span t-esc="ap.inventario_id.name or ''"/>
+                                            </td>
+                                            <td style="border:0.5px solid #555; width:20%; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                                <strong>TIPO</strong>
+                                            </td>
+                                            <td style="border:0.5px solid #555; width:30%; padding:2px 4px; text-align:center;">
+                                                <span t-esc="ap.inventario_id.tipo_id.name or ''"/>
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                                <strong>NÚMERO DE SERIE</strong>
+                                            </td>
+                                            <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                                <span t-esc="ap.inventario_id.numero_serie or ''"/>
+                                            </td>
+                                            <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                                <strong>MODELO DEL CELULAR</strong>
+                                            </td>
+                                            <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                                <span t-esc="ap.inventario_id.modelo_celular or ''"/>
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                                <strong>IMEI 1</strong>
+                                            </td>
+                                            <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                                <span t-esc="ap.inventario_id.imei_1 or ''"/>
+                                            </td>
+                                            <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                                <strong>IMEI 2</strong>
+                                            </td>
+                                            <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                                <span t-esc="ap.inventario_id.imei_2 or ''"/>
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                                <strong>ALMACENAMIENTO</strong>
+                                            </td>
+                                            <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                                <span t-esc="('%s GB' % ap.inventario_id.almacenamiento_gb) if ap.inventario_id.almacenamiento_gb else ''"/>
+                                            </td>
+                                            <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                                <strong>MEMORIA RAM</strong>
+                                            </td>
+                                            <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                                <span t-esc="('%s GB' % ap.inventario_id.memoria_ram_gb) if ap.inventario_id.memoria_ram_gb else ''"/>
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                                <strong>NÚMERO DE CELULAR</strong>
+                                            </td>
+                                            <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                                <span t-esc="ap.inventario_id.numero_celular or ''"/>
+                                            </td>
+                                            <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                                <strong>OPERADORA</strong>
+                                            </td>
+                                            <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                                <span t-esc="ap.inventario_id.operadora or ''"/>
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                                <strong>INCLUYE CARGADOR</strong>
+                                            </td>
+                                            <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                                <span t-esc="'Sí' if ap.inventario_id.cargador_incluido else 'No'"/>
+                                            </td>
+                                            <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                                <strong>INCLUYE FUNDA</strong>
+                                            </td>
+                                            <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                                <span t-esc="'Sí' if ap.inventario_id.funda_incluida else 'No'"/>
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                                <strong>INCLUYE CAJA</strong>
+                                            </td>
+                                            <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                                <span t-esc="'Sí' if ap.inventario_id.caja_incluida else 'No'"/>
+                                            </td>
+                                            <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                                <strong>ESTADO</strong>
+                                            </td>
+                                            <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                                <span t-esc="ap.inventario_id.estado or ''"/>
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                                <strong>OBSERVACIONES DEL DISPOSITIVO</strong>
+                                            </td>
+                                            <td colspan="3" style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                                <span t-esc="ap.inventario_id.observacion_dispositivo or ''"/>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </t>
+                            </t>
+
+                            <!-- TEXTO LEGAL -->
+                            <p style="margin-top:12px; text-align:justify; font-size:10px;">
+                                El Departamento de Sistemas e Informática hace entrega de un Equipo de Cómputo,
+                                hardware, entre otros, para el apoyo óptimo en sus operaciones continuas. El
+                                colaborador se compromete a velar por conservarlo en óptimo funcionamiento y
+                                permitirá la ejecución de los mantenimientos preventivos programados, según el
+                                cronograma interno de la compañía. Las características se describen a
+                                continuación.
+                            </p>
+
+                            <!-- CARACTERÍSTICAS EQUIPO DE CÓMPUTO -->
+                            <h4 style="margin-top:10px; font-size:11px; font-weight:bold; color:#003366; text-align:left;">
+                                CARACTERÍSTICAS EQUIPO DE CÓMPUTO
+                            </h4>
+                            <table style="width:100%; border-collapse:collapse; border:0.5px solid #555; font-size:10px;">
+                                <tr>
+                                    <td style="border:0.5px solid #555; width:20%; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>TIPO</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; width:30%; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.tipo_equipo_id.name or ''"/>
+                                    </td>
+                                    <td style="border:0.5px solid #555; width:20%; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>MARCA</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; width:30%; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.marca_id.name or ''"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>MODELO</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.modelo or ''"/>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>TIPO DISCO</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.disco or ''"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>PROCESADOR</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.procesador or ''"/>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; background-color:#e6f0ff; text-align:center;">
+                                        <strong>RAM</strong>
+                                    </td>
+                                    <td style="border:0.5px solid #555; padding:2px 4px; text-align:center;">
+                                        <span t-esc="o.ram or ''"/>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- FIRMAS -->
+                            <div style="width: 100%; margin-top: 50px; text-align: center; font-size: 11px;">
+
+                                <div style="display: inline-block; width: 45%; vertical-align: bottom;">
+                                    _______________________________<br/>
+                                    <span t-esc="user.name"/> <br/>
+                                    <strong>Equipo entregado por</strong>
+                                </div>
+
+                                <div style="display: inline-block; width: 45%; vertical-align: bottom;">
+                                    _______________________________<br/>
+                                    <span t-esc="o.empleado_id.name or ''"/> <br/>
+                                    <strong>Recibido por</strong>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+    </data>
+</odoo>

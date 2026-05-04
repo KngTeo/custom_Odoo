@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <record id="view_dashboard_ti_form" model="ir.ui.view">
+            <field name="name">gestion.dashboard_ti.form</field>
+            <field name="model">gestion.dashboard_ti</field>
+            <field name="arch" type="xml">
+                <form string="Dashboard Gestión TI" create="0" edit="0" delete="0">
+                    <sheet>
+                        <div class="ti-dashboard">
+
+                            <div class="ti-dashboard-header">
+                                <div>
+                                    <h1>Dashboard Gestión TI</h1>
+                                    <p>Resumen del estado actual de equipos, inventario, licencias y mantenimientos.</p>
+                                </div>
+                                <div class="ti-dashboard-badges">
+                                    <span class="ti-chip">Tipo: Todos</span>
+                                    <span class="ti-chip">Estado: Activos</span>
+                                    <span class="ti-chip">Vista general</span>
+                                </div>
+                            </div>
+
+                            <div class="ti-kpi-grid">
+
+                                <div class="ti-card">
+                                    <div class="ti-card-title">Equipos</div>
+                                    <div class="ti-card-subtitle">Resumen general del estado de equipos</div>
+                                    <div class="ti-kpi-row">
+                                        <div class="ti-kpi-item">
+                                            <div class="ti-kpi-label">Total</div>
+                                            <div class="ti-kpi-value ti-neutral">
+                                                <field name="equipos_total" nolabel="1" readonly="1"/>
+                                            </div>
+                                        </div>
+                                        <div class="ti-kpi-item">
+                                            <div class="ti-kpi-label">Disponibles</div>
+                                            <div class="ti-kpi-value ti-success">
+                                                <field name="equipos_disponibles" nolabel="1" readonly="1"/>
+                                            </div>
+                                        </div>
+                                        <div class="ti-kpi-item">
+                                            <div class="ti-kpi-label">Asignados</div>
+                                            <div class="ti-kpi-value ti-danger">
+                                                <field name="equipos_ocupados" nolabel="1" readonly="1"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="ti-card">
+                                    <div class="ti-card-title">Inventario</div>
+                                    <div class="ti-card-subtitle">Ítems activos, disponibles y asignados</div>
+                                    <div class="ti-kpi-row">
+                                        <div class="ti-kpi-item">
+                                            <div class="ti-kpi-label">Total</div>
+                                            <div class="ti-kpi-value ti-neutral">
+                                                <field name="inv_total" nolabel="1" readonly="1"/>
+                                            </div>
+                                        </div>
+                                        <div class="ti-kpi-item">
+                                            <div class="ti-kpi-label">Disponibles</div>
+                                            <div class="ti-kpi-value ti-success">
+                                                <field name="inv_disponibles" nolabel="1" readonly="1"/>
+                                            </div>
+                                        </div>
+                                        <div class="ti-kpi-item">
+                                            <div class="ti-kpi-label">Asignados</div>
+                                            <div class="ti-kpi-value ti-danger">
+                                                <field name="inv_asignados" nolabel="1" readonly="1"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="ti-card">
+                                    <div class="ti-card-title">Licencias</div>
+                                    <div class="ti-card-subtitle">Totales, disponibles y asignadas</div>
+                                    <div class="ti-kpi-row">
+                                        <div class="ti-kpi-item">
+                                            <div class="ti-kpi-label">Total</div>
+                                            <div class="ti-kpi-value ti-neutral">
+                                                <field name="licencias_total" nolabel="1" readonly="1"/>
+                                            </div>
+                                        </div>
+                                        <div class="ti-kpi-item">
+                                            <div class="ti-kpi-label">Disponibles</div>
+                                            <div class="ti-kpi-value ti-success">
+                                                <field name="licencias_disponibles" nolabel="1" readonly="1"/>
+                                            </div>
+                                        </div>
+                                        <div class="ti-kpi-item">
+                                            <div class="ti-kpi-label">Asignadas</div>
+                                            <div class="ti-kpi-value ti-danger">
+                                                <field name="licencias_asignadas" nolabel="1" readonly="1"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="ti-card">
+                                    <div class="ti-card-title">Mantenimientos</div>
+                                    <div class="ti-card-subtitle">Totales, pendientes y realizados</div>
+                                    <div class="ti-kpi-row">
+                                        <div class="ti-kpi-item">
+                                            <div class="ti-kpi-label">Total</div>
+                                            <div class="ti-kpi-value ti-neutral">
+                                                <field name="mtto_total" nolabel="1" readonly="1"/>
+                                            </div>
+                                        </div>
+                                        <div class="ti-kpi-item">
+                                            <div class="ti-kpi-label">Pendientes</div>
+                                            <div class="ti-kpi-value ti-warning">
+                                                <field name="mtto_pendientes" nolabel="1" readonly="1"/>
+                                            </div>
+                                        </div>
+                                        <div class="ti-kpi-item">
+                                            <div class="ti-kpi-label">Realizados</div>
+                                            <div class="ti-kpi-value ti-success">
+                                                <field name="mtto_realizados" nolabel="1" readonly="1"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="ti-panel-grid">
+
+                                <div class="ti-card ti-card-large">
+                                    <div class="ti-card-title">Estado general</div>
+                                    <div class="ti-card-subtitle">Vista resumida del tablero operativo</div>
+
+                                    <div class="ti-summary-grid">
+                                        <div class="ti-summary-box">
+                                            <span class="ti-summary-title">Equipos activos</span>
+                                            <span class="ti-summary-number">
+                                                <field name="equipos_total" nolabel="1" readonly="1"/>
+                                            </span>
+                                        </div>
+                                        <div class="ti-summary-box">
+                                            <span class="ti-summary-title">Inventario activo</span>
+                                            <span class="ti-summary-number">
+                                                <field name="inv_total" nolabel="1" readonly="1"/>
+                                            </span>
+                                        </div>
+                                        <div class="ti-summary-box">
+                                            <span class="ti-summary-title">Licencias disponibles</span>
+                                            <span class="ti-summary-number">
+                                                <field name="licencias_disponibles" nolabel="1" readonly="1"/>
+                                            </span>
+                                        </div>
+                                        <div class="ti-summary-box">
+                                            <span class="ti-summary-title">Pendientes de mtto</span>
+                                            <span class="ti-summary-number ti-warning">
+                                                <field name="mtto_pendientes" nolabel="1" readonly="1"/>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="ti-card">
+                                    <div class="ti-card-title">Alertas operativas</div>
+                                    <div class="ti-card-subtitle">Indicadores rápidos para seguimiento</div>
+
+                                    <div class="ti-alert-list">
+                                        <div class="ti-alert ti-alert-danger">
+                                            <div class="ti-alert-title">Equipos asignados</div>
+                                            <div class="ti-alert-text">
+                                                Actualmente hay
+                                                <strong><field name="equipos_ocupados" nolabel="1" readonly="1"/></strong>
+                                                equipos en uso.
+                                            </div>
+                                        </div>
+
+                                        <div class="ti-alert ti-alert-success">
+                                            <div class="ti-alert-title">Equipos disponibles</div>
+                                            <div class="ti-alert-text">
+                                                Hay
+                                                <strong><field name="equipos_disponibles" nolabel="1" readonly="1"/></strong>
+                                                equipos listos para asignación.
+                                            </div>
+                                        </div>
+
+                                        <div class="ti-alert ti-alert-warning">
+                                            <div class="ti-alert-title">Mantenimientos pendientes</div>
+                                            <div class="ti-alert-text">
+                                                Existen
+                                                <strong><field name="mtto_pendientes" nolabel="1" readonly="1"/></strong>
+                                                mantenimientos pendientes por ejecutar.
+                                            </div>
+                                        </div>
+
+                                        <div class="ti-alert ti-alert-info">
+                                            <div class="ti-alert-title">Licencias activas</div>
+                                            <div class="ti-alert-text">
+                                                El inventario registra
+                                                <strong><field name="licencias_total" nolabel="1" readonly="1"/></strong>
+                                                licencias activas.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="ti-bottom-grid">
+                                <field name="proximos_mantenimientos_html" widget="html" nolabel="1" readonly="1"/>
+                            </div>
+
+                        </div>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="server_action_open_dashboard_ti" model="ir.actions.server">
+            <field name="name">Abrir Tablero TI</field>
+            <field name="model_id" ref="model_gestion_dashboard_ti"/>
+            <field name="state">code</field>
+            <field name="code">action = model.action_open_dashboard()</field>
+        </record>
+
+        <menuitem id="menu_gestion_dashboard_ti"
+                  name="Tablero"
+                  parent="menu_gestion_equipos_ti_root"
+                  action="server_action_open_dashboard_ti"
+                  sequence="0"/>
+
+    </data>
+</odoo>
